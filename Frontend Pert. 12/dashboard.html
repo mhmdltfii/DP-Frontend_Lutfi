@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroManage — Validasi, Web Storage &amp; Live Search</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <aside class="sidebar" id="dashboard-sidebar" aria-label="Navigasi Utama">
+    <header class="sidebar-brand">
+      <h2>🌱 AgroManage</h2>
+      <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Buka Menu Navigasi" aria-expanded="false">☰</button>
+    </header>
+
+    <nav class="sidebar-nav">
+      <button type="button" class="tab-btn active" data-tab="panel-lahan">Data Lahan</button>
+      <button type="button" class="tab-btn" data-tab="panel-petani">Data Petani</button>
+      <button type="button" class="tab-btn" data-tab="panel-tanaman">Data Tanaman</button>
+    </nav>
+
+    <footer>
+      <button type="button" id="btn-logout" class="btn-logout">Logout</button>
+    </footer>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <h1>Dashboard Manajemen Lahan &amp; Tanaman</h1>
+      <p>Kelola data lahan, petani pengelola, dan komoditas tanaman secara terpusat.</p>
+    </header>
+
+    <!-- SECTION 1: DATA LAHAN -->
+    <section id="panel-lahan" class="tab-panel" aria-labelledby="heading-lahan">
+      <article class="card">
+        <h2 id="heading-lahan">Tambah Data Lahan</h2>
+        <form id="form-data-lahan" novalidate>
+          <fieldset class="form-grid">
+            <legend>Informasi Blok Lahan</legend>
+
+            <p class="form-group">
+              <label for="nama-lahan">Nama Blok Lahan *</label>
+              <input type="text" id="nama-lahan" placeholder="Minimal 3 karakter" required>
+              <small id="nama-lahan-error" class="error-msg" role="alert"></small>
+            </p>
+
+            <p class="form-group">
+              <label for="jenis-tanaman">Jenis Tanaman *</label>
+              <select id="jenis-tanaman" required>
+                <option value="">-- Pilih Jenis Tanaman --</option>
+              </select>
+              <small id="jenis-tanaman-error" class="error-msg" role="alert"></small>
+            </p>
+
+            <p class="form-group">
+              <label for="lokasi-lahan">Lokasi Lahan *</label>
+              <input type="text" id="lokasi-lahan" placeholder="Minimal 3 karakter" required>
+              <small id="lokasi-lahan-error" class="error-msg" role="alert"></small>
+            </p>
+
+            <p class="form-group">
+              <label for="luas-lahan">Luas Lahan (m²) *</label>
+              <input type="number" id="luas-lahan" placeholder="Minimal 1 m²" min="1" required>
+              <small id="luas-lahan-error" class="error-msg" role="alert"></small>
+            </p>
+          </fieldset>
+
+          <button type="submit" id="btn-submit-lahan" class="btn btn-primary">Simpan Transaksi</button>
+          <output id="feedback-lahan" class="feedback" aria-live="polite"></output>
+        </form>
+      </article>
+
+      <article class="card">
+        <header class="card-header">
+          <h2>2. Data Lahan Terdaftar</h2>
+          <section class="search-box" aria-label="Filter dan Paginasi Lahan">
+            <p class="form-group">
+              <label for="search-input">Cari</label>
+              <input type="search" id="search-input" placeholder="Ketik nama lahan, tanaman, lokasi (jeda 400ms)...">
+            </p>
+
+            <p class="form-group">
+              <label for="per-page-select">Tampil Per Halaman</label>
+              <select id="per-page-select">
+                <option value="5">5 Item</option>
+                <option value="10">10 Item</option>
+                <option value="20">20 Item</option>
+              </select>
+            </p>
+
+            <button type="button" id="btn-reset" class="btn btn-secondary">Reset Filter</button>
+          </section>
+        </header>
+
+        <figure class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">ID Lahan</th>
+                <th scope="col">Nama Lahan</th>
+                <th scope="col">Jenis Tanaman</th>
+                <th scope="col">Lokasi</th>
+                <th scope="col">Luas</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="lahan-tbody"></tbody>
+          </table>
+        </figure>
+
+        <nav class="pagination-bar" aria-label="Paginasi Data Lahan">
+          <span id="page-info">Halaman 1 dari 1 (Total: 0 item)</span>
+          <menu>
+            <button type="button" id="btn-prev" class="btn btn-secondary" disabled>&laquo; Sebelumnya</button>
+            <button type="button" id="btn-next" class="btn btn-secondary" disabled>Berikutnya &raquo;</button>
+          </menu>
+        </nav>
+      </article>
+    </section>
+
+    <!-- SECTION 2: DATA PETANI -->
+    <section id="panel-petani" class="tab-panel" aria-labelledby="heading-petani" hidden>
+      <article class="card">
+        <h2 id="heading-petani">Tambah Data Petani</h2>
+        <form id="form-data-petani" novalidate>
+          <fieldset class="form-grid">
+            <legend>Identitas Petani</legend>
+
+            <p class="form-group">
+              <label for="nama-petani">Nama Petani *</label>
+              <input type="text" id="nama-petani" placeholder="Contoh: Pak Budi Santoso" required>
+            </p>
+
+            <p class="form-group">
+              <label for="kontak-petani">Nomor HP *</label>
+              <input type="tel" id="kontak-petani" placeholder="Contoh: 081234567890" required>
+            </p>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary">Simpan Data Petani</button>
+          <output id="feedback-petani" class="feedback" aria-live="polite"></output>
+        </form>
+      </article>
+
+      <article class="card">
+        <header class="card-header">
+          <h2>Data Petani Terdaftar</h2>
+          <form id="search-petani-form" class="search-box" role="search">
+            <label for="search-petani-input" hidden>Cari Petani</label>
+            <input type="search" id="search-petani-input" placeholder="Cari nama atau nomor HP...">
+            <button type="submit" class="btn btn-secondary">Cari</button>
+          </form>
+        </header>
+
+        <figure class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">No</th>
+                <th scope="col">Nama Petani</th>
+                <th scope="col">Nomor HP</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="petani-tbody"></tbody>
+          </table>
+        </figure>
+
+        <nav class="pagination-bar" aria-label="Paginasi Data Petani">
+          <span id="petani-page-info">Memuat halaman...</span>
+          <menu>
+            <button type="button" id="btn-petani-prev" class="btn btn-secondary">Sebelumnya</button>
+            <button type="button" id="btn-petani-next" class="btn btn-secondary">Berikutnya</button>
+          </menu>
+        </nav>
+      </article>
+    </section>
+
+    <!-- SECTION 3: DATA TANAMAN -->
+    <section id="panel-tanaman" class="tab-panel" aria-labelledby="heading-tanaman" hidden>
+      <article class="card">
+        <h2 id="heading-tanaman">Tambah Komoditas Tanaman Baru</h2>
+        <form id="form-data-tanaman" novalidate>
+          <fieldset class="form-grid">
+            <legend>Data Komoditas</legend>
+
+            <p class="form-group">
+              <label for="input-jenis-tanaman">Jenis Tanaman Baru *</label>
+              <input type="text" id="input-jenis-tanaman" placeholder="Contoh: Jagung Hibrida" required>
+            </p>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary">Simpan Komoditas</button>
+          <output id="feedback-tanaman" class="feedback" aria-live="polite"></output>
+        </form>
+      </article>
+
+      <article class="card">
+        <header class="card-header">
+          <h2>Daftar Komoditas Tanaman</h2>
+          <form id="search-tanaman-form" class="search-box" role="search">
+            <label for="search-tanaman-input" hidden>Cari Komoditas</label>
+            <input type="search" id="search-tanaman-input" placeholder="Cari jenis tanaman...">
+            <button type="submit" class="btn btn-secondary">Cari</button>
+          </form>
+        </header>
+
+        <figure class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">No</th>
+                <th scope="col">Jenis Tanaman</th>
+                <th scope="col">Jumlah Blok</th>
+                <th scope="col">Total Luas</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tanaman-tbody"></tbody>
+          </table>
+        </figure>
+
+        <nav class="pagination-bar" aria-label="Paginasi Data Tanaman">
+          <span id="tanaman-page-info">Memuat halaman...</span>
+          <menu>
+            <button type="button" id="btn-tanaman-prev" class="btn btn-secondary">Sebelumnya</button>
+            <button type="button" id="btn-tanaman-next" class="btn btn-secondary">Berikutnya</button>
+          </menu>
+        </nav>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <small>&copy; 2026 AgroManage — Sistem Manajemen Data Lahan dan Tanaman.</small>
+    </footer>
+  </main>
+
+  <script type="module" src="./assets/js/lahan_main.js"></script>
+</body>
+</html>

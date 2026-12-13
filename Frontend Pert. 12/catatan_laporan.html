@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroManage - Monitoring &amp; Laporan Lahan</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <section class="container header-container">
+      <h1 class="logo">🌱 AgroManage</h1>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">☰</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
+        <a href="index.html" id="btn-logout" class="btn btn-secondary">Logout</a>
+      </nav>
+    </section>
+  </header>
+
+  <main class="container">
+    <header style="margin-bottom: 2rem; text-align: center;">
+      <h2 style="color: var(--primary); font-size: 2rem; margin-bottom: 0.5rem;">Monitoring &amp; Laporan Lapangan</h2>
+      <p style="color: #6b7280;">Pantau kondisi lahan pertanian terkini dan kirimkan catatan kondisi lapangan kepada admin.</p>
+    </header>
+
+    <!-- Ringkasan Statistik -->
+    <section class="stats-grid" style="margin-bottom: 2rem;" aria-label="Ringkasan Data Lahan">
+      <article class="stat-card"><h3 id="statTotalUnit">0</h3><p>Total Blok Lahan</p></article>
+      <article class="stat-card"><h3 id="statTotalLuas">0 m²</h3><p>Akumulasi Luas Area</p></article>
+      <article class="stat-card"><h3 id="statMasaTanam">0</h3><p>Lahan Masa Tanam</p></article>
+      <article class="stat-card"><h3 id="statSiapPanen">0</h3><p>Lahan Siap Panen</p></article>
+    </section>
+
+    <!-- Tabel Daftar Lahan + Tombol Lapor Kondisi -->
+    <section class="card-table" style="margin-bottom: 2rem;" aria-label="Daftar Lahan Pertanian">
+      <header class="table-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <h2>Daftar Lahan Pertanian</h2>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <input type="search" id="searchInput" placeholder="Cari blok lahan, lokasi, tanaman..."
+            style="padding: 0.5rem 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-size: 0.88rem; width: 230px;">
+          <select id="per-page-select" aria-label="Tampil Per Halaman"
+            style="padding: 0.5rem 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-size: 0.88rem;">
+            <option value="5">5 Item</option>
+            <option value="10">10 Item</option>
+            <option value="20">20 Item</option>
+          </select>
+          <button type="button" id="btn-reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </header>
+
+      <figure style="overflow-x: auto; margin: 0;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">No</th>
+              <th scope="col">Nama Blok Lahan</th>
+              <th scope="col">Lokasi / Wilayah</th>
+              <th scope="col">Luas Area (m²)</th>
+              <th scope="col">Komoditas Tanaman</th>
+              <th scope="col">Tanggal Tanam</th>
+              <th scope="col">Status Vegetasi</th>
+              <th scope="col">Laporan</th>
+            </tr>
+          </thead>
+          <tbody id="lahanTableBody">
+          </tbody>
+        </table>
+      </figure>
+
+      <nav class="pagination-bar" aria-label="Paginasi Laporan Lahan" style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <span id="page-info">Halaman 1 dari 1 (Total: 0 item)</span>
+        <menu style="display: flex; gap: 8px; list-style: none; margin: 0; padding: 0;">
+          <li><button type="button" id="btn-prev" class="btn btn-secondary" disabled>&laquo; Sebelumnya</button></li>
+          <li><button type="button" id="btn-next" class="btn btn-secondary" disabled>Berikutnya &raquo;</button></li>
+        </menu>
+      </nav>
+    </section>
+
+    <!-- Riwayat Laporan Lapangan User -->
+    <section class="card-table" aria-label="Riwayat Laporan Lapangan">
+      <header class="table-header">
+        <h2>Catatan Laporan Lapangan Saya</h2>
+      </header>
+
+      <figure style="overflow-x: auto; margin: 0;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Waktu Lapor</th>
+              <th scope="col">Blok Lahan</th>
+              <th scope="col">Kategori Laporan</th>
+              <th scope="col">Catatan Lapangan</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="userLaporanBody">
+          </tbody>
+        </table>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <section class="container">
+      <h3 style="color: white; margin-bottom: 0.4rem;">🌱 AgroManage</h3>
+      <p style="font-size: 0.85rem; color: #9ca3af;">&copy; 2026 AgroManage. Platform Digitalisasi &amp; Management Data Lahan Pertanian.</p>
+    </section>
+  </footer>
+
+  <script type="module" src="./assets/js/lahan_main.js"></script>
+</body>
+</html>
