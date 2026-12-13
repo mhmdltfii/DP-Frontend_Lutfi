@@ -1,7 +1,5 @@
 import { AuthService } from './services/authservices.js';
 
-const AUTH_LOGIN_URL = 'http://127.0.0.1:5000/api/v1/auth/login';
-
 document.addEventListener('DOMContentLoaded', () => {
   const authService = new AuthService();
   const loginForm = document.getElementById('loginForm');
@@ -19,13 +17,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (loginForm) {
-    loginForm.addEventListener('submit', async (e) => {
+    loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      const usernameInput = document.getElementById('username')?.value.trim() || '';
+      const usernameInput = document.getElementById('username')?.value.trim().toLowerCase() || '';
       const passVal = passwordInput?.value.trim() || '';
       const errorElement = document.getElementById('errorMessage');
-      const submitBtn = loginForm.querySelector('button[type="submit"]');
 
       if (!usernameInput || !passVal) {
         if (errorElement) {
@@ -35,61 +32,26 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Memproses...';
-      }
-
-      try {
-        const response = await fetch(AUTH_LOGIN_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            username: usernameInput,
-            password: passVal
-          })
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.message || 'Username atau password salah!');
-        }
-
-        // Ambil token & role dari struktur respons JWT backend Flask
-        const token = result.access_token || result.data?.access_token;
-        const userRole = result.role || result.user?.role || result.data?.role || (usernameInput.toLowerCase() === 'admin' ? 'admin' : 'user');
-
-        if (!token) {
-          throw new Error('Token autentikasi tidak diterima dari server.');
-        }
-
-        authService.login(usernameInput, passVal);
+      if (usernameInput === 'admin' && passVal === 'admin') {
+        authService.login('admin', 'admin');
         sessionStorage.setItem('isLoggedIn', 'true');
-        sessionStorage.setItem('access_token', token);
-        sessionStorage.setItem('user', usernameInput);
-        sessionStorage.setItem('role', userRole);
+        sessionStorage.setItem('user', 'admin');
+        sessionStorage.setItem('role', 'admin');
 
         if (errorElement) errorElement.style.display = 'none';
+        window.location.href = 'dashboard.html';
+      } else if (usernameInput === 'user' && passVal === 'user') {
+        authService.login('user', 'user');
+        sessionStorage.setItem('isLoggedIn', 'true');
+        sessionStorage.setItem('user', 'user');
+        sessionStorage.setItem('role', 'user');
 
-        if (userRole === 'admin') {
-          window.location.href = 'dashboard.html';
-        } else {
-          window.location.href = 'catatan_laporan.html';
-        }
-      } catch (error) {
-        console.error('[Login Error]', error);
+        if (errorElement) errorElement.style.display = 'none';
+        window.location.href = 'catatan_laporan.html';
+      } else {
         if (errorElement) {
-          errorElement.textContent = error.message || 'Gagal terhubung ke server autentikasi!';
+          errorElement.textContent = 'Username atau password salah!';
           errorElement.style.display = 'block';
-        }
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Masuk';
         }
       }
     });
